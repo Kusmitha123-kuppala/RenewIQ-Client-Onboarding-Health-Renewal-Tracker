@@ -1,5 +1,7 @@
 # RenewIQ — Client Onboarding, Health & Renewal Tracker
 
+**Live Demo:** https://kusmitha123-kuppala.github.io/RenewIQ-Client-Onboarding-Health-Renewal-Tracker/
+
 A polished, zero-build, single-page web application designed for B2B SaaS Customer Success teams managing US-based client portfolios. Built with plain HTML, CSS, vanilla JavaScript, and Chart.js, with full `localStorage` persistence for effortless hosting on GitHub Pages.
 
 > **Note:** Demo data is fictional.
