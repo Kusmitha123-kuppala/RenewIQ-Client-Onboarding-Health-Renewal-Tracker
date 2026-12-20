@@ -81,20 +81,6 @@ Executive KPI Dashboard      Sortable Health Table       AI Outreach Assistant
 
 ---
 
-## Screenshots
-
-> _Add captures of your live app under `./docs/` to showcase each tab._
-
-| Executive Dashboard | Onboarding & Health Scorecard |
-| --- | --- |
-| `![Dashboard](./docs/screenshot-dashboard.png)` | `![Client Health](./docs/screenshot-health.png)` |
-
-| Renewal Pipeline (Kanban) | Issue SLAs & AI Assistant |
-| --- | --- |
-| `![Renewal Pipeline](./docs/screenshot-pipeline.png)` | `![AI Assistant](./docs/screenshot-ai.png)` |
-
----
-
 ## Run Locally
 
 Zero dependencies or build steps required:
