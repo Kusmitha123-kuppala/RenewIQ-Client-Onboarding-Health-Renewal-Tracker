@@ -36,7 +36,7 @@ Customer Success teams supporting US-based B2B SaaS accounts often operate acros
 
 ## Preloaded US SaaS Portfolio
 
-RenewIQ ships with **25 realistic fictional US client accounts** across industries common to North American B2B platforms—including **healthcare, logistics, manufacturing, insurance, retail, energy, and fintech**—plus **10 sample cross-team support tickets** so you can test every workflow immediately.
+RenewIQ ships with **10 realistic fictional US client accounts** across industries common to North American B2B platforms—including **healthcare, logistics, manufacturing, retail, energy, payroll, and fintech**—plus **6 sample cross-team support tickets** so you can test every workflow immediately.
 
 > *Demo data is fictional.*
 
@@ -62,7 +62,7 @@ Instead of an opaque black box, RenewIQ calculates each account's `0–100` scor
 ## Project Architecture & Workflow
 
 ```text
-25 US Demo Accounts + CRUD ──▶ localStorage (renewiq_clients_v1 / renewiq_issues_v1)
+10 US Demo Accounts + CRUD ──▶ localStorage (renewiq_clients_v2 / renewiq_issues_v2)
                                      │
          ┌───────────────────────────┼───────────────────────────┐
          ▼                           ▼                           ▼
@@ -98,6 +98,6 @@ Zero dependencies or build steps required:
 
 - `index.html` — Single-page layout, accessible navigation, Chart.js & Inter font setup, and CRUD modals.
 - `style.css` — Responsive navy-and-teal SaaS design system with light/dark theme variables.
-- `app.js` — Portfolio state management, 25 US demo accounts, health scoring, onboarding logic, Kanban drag-and-drop, SLA timers, AI draft templates, and PDF export.
+- `app.js` — Portfolio state management, 10 US demo accounts, health scoring, onboarding logic, Kanban drag-and-drop, SLA timers, AI draft templates, and PDF export.
 - `README.md` — Project overview, business problem solved, health scoring model, and run instructions.
 - `.gitignore` — Excludes OS, editor, log, and environment files.
