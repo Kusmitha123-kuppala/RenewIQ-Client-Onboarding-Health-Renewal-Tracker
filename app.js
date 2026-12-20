@@ -1924,67 +1924,169 @@ Customer Success Manager · RenewIQ`;
   }
 
   // ------------------------------------------------------------------------
-  // CSV Export & Theme & Demo Reset
+  // PDF Export & Theme & Demo Reset
   // ------------------------------------------------------------------------
-  function csvCell(val) {
-    const str = String(val ?? "");
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-
-  function exportCsv() {
+  function exportPdf() {
     const clients = getFilteredClients();
     if (clients.length === 0) {
       showToast("No accounts available to export.", true);
       return;
     }
 
-    const headers = [
+    const active = clients.filter((c) => c.stage !== "Churned");
+    const totalMrr = active.reduce((sum, c) => sum + Number(c.mrr || 0), 0);
+    const avgHealth = Math.round(clients.reduce((sum, c) => sum + c.health.score, 0) / clients.length);
+    const todayStr = addDaysISO(0);
+
+    // Fallback to clean printable window if jsPDF CDN is unavailable offline
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      const rowsHtml = clients
+        .map(
+          (c) => `
+            <tr>
+              <td>${escapeHtml(c.company)}</td>
+              <td>${escapeHtml(c.contact)}</td>
+              <td>${escapeHtml(c.plan)}</td>
+              <td>${formatCurrency(c.mrr)}</td>
+              <td>${formatShortDate(c.renewalDate)}</td>
+              <td>${escapeHtml(c.stage)}</td>
+              <td>${escapeHtml(c.owner)}</td>
+              <td>${c.health.score} (${escapeHtml(c.health.label)})</td>
+              <td>${c.onboarding.pct}%</td>
+            </tr>`
+        )
+        .join("");
+
+      const win = window.open("", "_blank");
+      if (!win) {
+        showToast("Allow pop-ups to print/save PDF.", true);
+        return;
+      }
+      win.document.write(`
+        <!doctype html>
+        <html><head><title>RenewIQ Portfolio Report</title>
+        <style>
+          body { font-family: Inter, Arial, sans-serif; padding: 24px; color: #0f172a; }
+          h1 { margin: 0 0 4px; font-size: 20px; color: #0b1b36; }
+          p { margin: 0 0 16px; color: #475569; font-size: 12px; }
+          table { width: 100%; border-collapse: collapse; font-size: 11px; }
+          th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+          th { background: #0b1b36; color: #ffffff; }
+        </style></head><body>
+          <h1>RenewIQ — Client Health &amp; Renewal Report</h1>
+          <p>Generated ${todayStr} · ${clients.length} Accounts · Active MRR: ${formatCurrency(totalMrr)} · Avg Health: ${avgHealth}/100 · Demo data is fictional.</p>
+          <table><thead><tr><th>Company</th><th>Contact</th><th>Plan</th><th>MRR</th><th>Renewal</th><th>Stage</th><th>CSM</th><th>Health</th><th>Onboarding</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+        </body></html>`);
+      win.document.close();
+      win.focus();
+      win.print();
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+
+    // Executive Navy Header Banner
+    doc.setFillColor(11, 27, 54);
+    doc.rect(0, 0, pageWidth, 64, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.text("RenewIQ — Client Onboarding, Health & Renewal Report", 28, 28);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9.5);
+    doc.setTextColor(203, 213, 225);
+    doc.text(
+      `Generated: ${todayStr}   |   Accounts: ${clients.length}   |   Active MRR: ${formatCurrency(totalMrr)}   |   Avg Health: ${avgHealth}/100`,
+      28,
+      47
+    );
+
+    const headers = [[
       "Company",
       "Location",
       "Contact",
-      "Email",
       "Plan",
-      "MRR (USD)",
-      "Renewal Date",
-      "Renewal Stage",
+      "MRR",
+      "Renewal",
+      "Stage",
       "CSM Owner",
-      "Health Score",
-      "Health Status",
-      "Onboarding %",
-      "Open Tickets",
-      "Health Reason"
-    ];
+      "Health",
+      "Onboarding",
+      "Health Driver / Reason"
+    ]];
 
-    const rows = clients.map((c) => [
+    const body = clients.map((c) => [
       c.company,
       c.location,
       c.contact,
-      c.email,
       c.plan,
-      c.mrr,
-      c.renewalDate,
+      formatCurrency(c.mrr),
+      formatShortDate(c.renewalDate),
       c.stage,
       c.owner,
-      c.health.score,
-      c.health.label,
+      `${c.health.score} (${c.health.label})`,
       `${c.onboarding.pct}%`,
-      c.health.openTicketCount,
       c.health.reason
     ]);
 
-    const csvContent =
-      [headers.map(csvCell).join(","), ...rows.map((r) => r.map(csvCell).join(","))].join("\n");
+    doc.autoTable({
+      head: headers,
+      body,
+      startY: 78,
+      margin: { left: 28, right: 28, bottom: 34 },
+      styles: {
+        font: "helvetica",
+        fontSize: 8,
+        cellPadding: 5,
+        textColor: [15, 23, 42],
+        lineColor: [226, 232, 240],
+        lineWidth: 0.5,
+        valign: "middle"
+      },
+      headStyles: {
+        fillColor: [13, 148, 136],
+        textColor: [255, 255, 255],
+        fontStyle: "bold",
+        fontSize: 8
+      },
+      alternateRowStyles: {
+        fillColor: [248, 250, 253]
+      },
+      columnStyles: {
+        0: { cellWidth: 96, fontStyle: "bold" },
+        4: { halign: "right", cellWidth: 48 },
+        8: { cellWidth: 66, fontStyle: "bold" },
+        9: { halign: "center", cellWidth: 50 },
+        10: { cellWidth: 140 }
+      },
+      didParseCell: (data) => {
+        if (data.section === "body" && data.column.index === 8) {
+          const val = String(data.cell.raw || "");
+          if (val.includes("Healthy")) {
+            data.cell.styles.textColor = [6, 95, 70];
+            data.cell.styles.fillColor = [209, 250, 229];
+          } else if (val.includes("Watch")) {
+            data.cell.styles.textColor = [146, 64, 14];
+            data.cell.styles.fillColor = [254, 243, 199];
+          } else {
+            data.cell.styles.textColor = [153, 27, 27];
+            data.cell.styles.fillColor = [254, 226, 226];
+          }
+        }
+      },
+      didDrawPage: (data) => {
+        doc.setFontSize(8);
+        doc.setTextColor(100, 116, 139);
+        doc.text("RenewIQ · Demo data is fictional.", 28, pageHeight - 16);
+        doc.text(`Page ${data.pageNumber}`, pageWidth - 60, pageHeight - 16);
+      }
+    });
 
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `renewiq-clients-${addDaysISO(0)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showToast(`Exported ${clients.length} accounts to CSV`);
+    doc.save(`renewiq-portfolio-${todayStr}.pdf`);
+    showToast(`Exported ${clients.length} accounts to PDF`);
   }
 
   function applyTheme(theme, rerender = true) {
@@ -2098,7 +2200,7 @@ Customer Success Manager · RenewIQ`;
     // Topbar actions
     document.getElementById("addClientBtn").addEventListener("click", () => openClientModal());
     document.getElementById("addIssueBtn").addEventListener("click", () => openIssueModal());
-    document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+    document.getElementById("exportPdfBtn").addEventListener("click", exportPdf);
     document.getElementById("resetDemoBtn").addEventListener("click", resetDemoData);
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") || "light";
