@@ -1,119 +1,119 @@
 # RenewIQ — Client Onboarding, Health & Renewal Tracker
 
-**Live Demo:** https://kusmitha123-kuppala.github.io/RenewIQ-Client-Onboarding-Health-Renewal-Tracker/
+> **Turning post-sales chaos into operational clarity.** A centralized Customer Success Operations workspace built for B2B SaaS teams managing US-based client portfolios—from initial onboarding through renewal.
 
-A polished, zero-build, single-page web application designed for B2B SaaS Customer Success teams managing US-based client portfolios. Built with plain HTML, CSS, vanilla JavaScript, and Chart.js, with full `localStorage` persistence for effortless hosting on GitHub Pages.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488?style=for-the-badge)](https://kusmitha123-kuppala.github.io/RenewIQ-Client-Onboarding-Health-Renewal-Tracker/)
+![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20Vanilla%20JS%20%7C%20Chart.js-0b1b36?style=for-the-badge)
+![Persistence](https://img.shields.io/badge/Storage-LocalStorage%20%2B%20CSV%20Export-1e3a6d?style=for-the-badge)
 
-> **Note:** Demo data is fictional.
-
----
-
-## Business Problem Solved
-
-B2B SaaS Customer Success teams often juggle onboarding milestones in spreadsheets, support escalations in ticketing tools, renewal forecasts in CRM pipelines, and account health in disconnected notes. That fragmentation causes silent churn risks—missed onboarding handoffs, breached SLAs, and late renewal outreach—to slip through the cracks until it is too late.
-
-**RenewIQ** consolidates the entire post-sales lifecycle into a single operational command center:
-- **Early Risk Detection:** Automatically scores account health from live adoption, onboarding, support SLA, and renewal proximity signals with clear human-readable reasons.
-- **Zero-Leakage Onboarding:** Flags overdue client milestones before they delay time-to-value.
-- **Proactive Renewal Management:** Gives CSMs and CS leaders instant visibility into 30/60/90-day renewal exposure and drag-and-drop stage progression.
-- **Faster Client Outreach:** Synthesizes live account telemetry into ready-to-send follow-up emails, QBR briefs, and renewal reminders in one click.
+**Live App:** https://kusmitha123-kuppala.github.io/RenewIQ-Client-Onboarding-Health-Renewal-Tracker/
 
 ---
 
-## Features
+## Why I Built This (Business Problem Solved)
 
-- **Executive Dashboard:**
-  - 6 live KPI cards: Total Accounts, Monthly Recurring Revenue (MRR), Renewals Due (30/60/90 days), At-Risk Accounts, Avg Onboarding Completion, and Open Tickets.
-  - 3 interactive Chart.js visualizations: Health Score Distribution (doughnut), Renewals by Month (bar), and Open Tickets by Priority (bar).
-  - Immediate Action Queue highlighting urgent accounts.
-- **Onboarding Tracker:**
-  - Per-client 6-step milestone checklist (`Contract signed`, `Kickoff call`, `Data import`, `Training`, `Go-live`, `30-day check-in`).
-  - Interactive completion checkboxes, dynamic progress bars, and automatic red overdue-step highlighting.
-- **Client Health Scorecard:**
-  - Composite `0–100` health score color-coded **Green (75–100)**, **Amber (50–74)**, and **Red (0–49)** with the exact driver/reason displayed.
-  - Sortable columns and global search/filter support.
-- **Renewal Pipeline (Kanban):**
-  - 6 stages (`90+ days`, `60 days`, `30 days`, `Negotiation`, `Renewed`, `Churned`) with native HTML5 drag-and-drop and a quick stage selector for mobile/keyboard accessibility.
-- **Issue & SLA Tracker:**
-  - Log client escalations by priority (`P1` 4h SLA, `P2` 24h SLA, `P3` 72h SLA), owner, internal team (`Support`, `Product`, `Billing`), and status.
-  - Live SLA countdown timers with automatic red row highlighting for overdue SLAs.
-- **AI Assistant ("Draft with AI"):**
-  - Generates personalized Follow-up Emails, Executive QBR Summaries, and Renewal Reminders from live account metrics using deterministic smart templates (no API key required).
-  - *Can be connected to Claude or Gemini API.*
-- **Portfolio Controls & Persistence:**
-  - Preloaded with **25 realistic fictional US client accounts** and **10 sample support issues**.
-  - Add, edit, and delete clients and tickets with inline form validation.
-  - Global search, CSM Owner / Plan / Health filters, CSV export, Dark/Light mode toggle, empty states, and a **Reset Demo** button.
+Customer Success teams supporting US-based B2B SaaS accounts often operate across fragmented spreadsheets, ticketing queues, and calendar reminders. That disconnect creates three recurring operational bottlenecks:
+
+1. **Silent Onboarding Delays:** Missed kickoff calls, stalled data imports, or overdue training steps slow down time-to-value without triggering an early alert.
+2. **Reactive Renewal Management:** Without a unified health signal combining usage, onboarding, and open escalations, at-risk accounts are discovered too late in the 30-day renewal window.
+3. **Manual Coordination & Reporting Overhead:** CSMs lose hours compiling account status updates across Support, Product, and Billing—and rewriting routine follow-ups, QBR briefs, and renewal reminders from scratch.
+
+**RenewIQ** unifies the entire post-sales lifecycle into one structured, operations-ready command center—designed to keep client data clean, workflows predictable, internal handoffs accountable, and client communication proactive.
+
+---
+
+## Key Capabilities & Operational Impact
+
+| CS Operations Pillar | How RenewIQ Solves It |
+| --- | --- |
+| **1. Portfolio Visibility (Executive Dashboard)** | Tracks **6 real-time KPIs** (Total Accounts, MRR/ARR, 30/60/90-Day Renewals, At-Risk Accounts, Avg Onboarding %, Open Tickets), **3 interactive Chart.js visuals**, and an **Immediate Action Queue** surfacing accounts needing urgent attention. |
+| **2. End-to-End Setup (Onboarding Tracker)** | Standardizes every new US client across **6 milestones** (`Contract signed`, `Kickoff call`, `Data import`, `Training`, `Go-live`, `30-day check-in`) with progress bars and automatic red highlighting for overdue steps. |
+| **3. Proactive Risk Detection (Client Health)** | Computes a transparent **0–100 Health Score** (`Green 75–100`, `Amber 50–74`, `Red 0–49`) with a plain-English risk driver so ops & CSMs immediately know *why* an account is healthy or at risk. |
+| **4. Renewal Forecasting (Kanban Pipeline)** | Visualizes every account across **6 renewal stages** (`90+ days`, `60 days`, `30 days`, `Negotiation`, `Renewed`, `Churned`) with drag-and-drop movement, quick stage selectors, and live per-stage MRR totals. |
+| **5. Cross-Functional Coordination (Issue & SLA Tracker)** | Logs client requests routed to **Support, Product, or Billing** with strict priority SLAs (**P1: 4h**, **P2: 24h**, **P3: 72h**), live countdown timers, and red row highlighting on SLA breaches. |
+| **6. AI-Assisted Workflows (AI Assistant)** | One-click **"Draft with AI"** synthesizes live account telemetry (health score, overdue milestones, open tickets, renewal date, MRR) into ready-to-copy **Follow-up Emails**, **Executive QBR Summaries**, and **Renewal Reminders** (*can be connected to Claude or Gemini API*). |
+| **7. Clean Data & Sheet Portability** | Includes global search, CSM Owner / Plan / Health filters, inline form validation, **one-click CSV export** (ready for Excel / Google Sheets), Dark/Light mode, `localStorage` persistence, and **Reset Demo**. |
+
+---
+
+## Preloaded US SaaS Portfolio
+
+RenewIQ ships with **25 realistic fictional US client accounts** across industries common to North American B2B platforms—including **healthcare, logistics, manufacturing, insurance, retail, energy, and fintech**—plus **10 sample cross-team support tickets** so you can test every workflow immediately.
+
+> *Demo data is fictional.*
+
+---
+
+## How Client Health Score Is Calculated
+
+Instead of an opaque black box, RenewIQ calculates each account's `0–100` score dynamically in `app.js` (`calculateHealth`) from four weighted operational inputs:
+
+| Signal | Max Weight | Scoring Logic |
+| --- | --- | --- |
+| **Login Activity** | `35 pts` | `<=3d`: 35 · `4–7d`: 28 · `8–14d`: 18 · `15–29d`: 8 · `>=30d`: 0 |
+| **Onboarding Progress** | `25 pts` | `round((completed / 6) * 25)`, with a **`-5 pt` penalty** if any incomplete step is overdue |
+| **Support & SLA Stability** | `25 pts` | Starts at 25; **`-12`** per open P1, **`-6`** per open P2, **`-2`** per open P3, and **`-5`** if any open ticket breached SLA |
+| **Renewal Buffer** | `15 pts` | `Renewed` or `>90d`: 15 · `61–90d`: 12 · `31–60d`: 8 · `<=30d`: 4 · `Churned`: 0 (capped at 15) |
+
+- **Healthy (`75–100` · Green):** Strong adoption, onboarding on track, no critical SLA blockers.
+- **Watch (`50–74` · Amber):** Moderate login gaps, open P2/P3 requests, or approaching renewal window.
+- **At Risk (`0–49` · Red):** Stalled onboarding, inactive usage, P1/SLA breaches, or imminent renewal risk.
+
+---
+
+## Project Architecture & Workflow
+
+```text
+25 US Demo Accounts + CRUD ──▶ localStorage (renewiq_clients_v1 / renewiq_issues_v1)
+                                     │
+         ┌───────────────────────────┼───────────────────────────┐
+         ▼                           ▼                           ▼
+Onboarding Checklists        Issue & SLA Tracker         Renewal Pipeline
+(6 milestones + due dates)   (P1 4h / P2 24h / P3 72h)   (6-stage Drag & Drop)
+         │                           │                           │
+         └───────────────────────────┼───────────────────────────┘
+                                     ▼
+                    Automated Health Score Engine (0–100)
+                                     │
+         ┌───────────────────────────┼───────────────────────────┐
+         ▼                           ▼                           ▼
+Executive KPI Dashboard      Sortable Health Table       AI Outreach Assistant
+(6 KPIs + 3 Chart.js charts) (Color band + Risk reason)  (Email / QBR / Renewal)
+```
 
 ---
 
 ## Screenshots
 
-> _Placeholder: Add screenshots of your live deployment below._
+> _Add captures of your live app under `./docs/` to showcase each tab._
 
-| Dashboard (Light Mode) | Renewal Pipeline & Health Scorecard |
+| Executive Dashboard | Onboarding & Health Scorecard |
 | --- | --- |
-| `![Dashboard Screenshot](./docs/screenshot-dashboard.png)` | `![Pipeline Screenshot](./docs/screenshot-pipeline.png)` |
+| `![Dashboard](./docs/screenshot-dashboard.png)` | `![Client Health](./docs/screenshot-health.png)` |
 
-| Onboarding Tracker & Issue SLAs | AI Assistant & Dark Mode |
+| Renewal Pipeline (Kanban) | Issue SLAs & AI Assistant |
 | --- | --- |
-| `![Onboarding Screenshot](./docs/screenshot-onboarding.png)` | `![AI Assistant Screenshot](./docs/screenshot-ai.png)` |
+| `![Renewal Pipeline](./docs/screenshot-pipeline.png)` | `![AI Assistant](./docs/screenshot-ai.png)` |
 
 ---
 
-## How Clients' Health Score Is Calculated
+## Run Locally
 
-Every client receives a composite score from **0 to 100** computed in real time from four weighted operational signals in `app.js` (`calculateHealth`):
+Zero dependencies or build steps required:
 
-1. **Login Activity (0–35 pts):**
-   - `<= 3 days` since last login: **35 pts**
-   - `4–7 days`: **28 pts**
-   - `8–14 days`: **18 pts**
-   - `15–29 days`: **8 pts**
-   - `>= 30 days`: **0 pts**
-2. **Onboarding Progress (0–25 pts):**
-   - Proportional to completed checklist steps: `round((completed / 6) * 25)`
-   - **-5 pt penalty** (floored at 0) if any incomplete onboarding step is past its due date.
-3. **Open Ticket Stability (0–25 pts):**
-   - Starts at **25 pts**
-   - **-12 pts** per open `P1` ticket, **-6 pts** per open `P2` ticket, **-2 pts** per open `P3` ticket
-   - **-5 pt penalty** if any open ticket has breached its SLA (floored at 0).
-4. **Renewal Buffer (0–15 pts):**
-   - `Renewed` stage or `> 90 days` to renewal: **15 pts**
-   - `61–90 days`: **12 pts**
-   - `31–60 days`: **8 pts**
-   - `<= 30 days`: **4 pts**
-   - `Churned` stage: **0 pts** (overall score capped at 15)
-
-**Color Bands:**
-- **Green — Healthy (`75–100`)**
-- **Amber — Watch (`50–74`)**
-- **Red — At Risk (`0–49`)**
+1. **Open directly:** Double-click `index.html` in any modern browser.
+2. **Or serve locally:**
+   ```bash
+   python -m http.server 8080
+   # then open http://localhost:8080
+   ```
 
 ---
 
-## How to Run Locally
+## Files in This Repository
 
-No build tools, package managers, or backend server are required.
-
-### Option 1: Open Directly
-Double-click `index.html` or open it in any modern browser (Chrome, Edge, Firefox, Safari).
-
-### Option 2: Run a Local Static Server (Recommended)
-```bash
-# Using Python 3
-python -m http.server 8080
-
-# Or using Node.js
-npx serve .
-```
-Then visit `http://localhost:8080`.
-
----
-
-## Tech Stack
-
-- **HTML5** (semantic markup & ARIA accessibility attributes)
-- **CSS3** (custom properties, CSS Grid/Flexbox, responsive breakpoints, dark/light themes, Inter font)
-- **Vanilla JavaScript (ES6+)** (`localStorage` persistence, drag-and-drop Kanban, CSV export, SLA timers)
-- **Chart.js v4** (via jsDelivr CDN)
+- `index.html` — Single-page layout, accessible navigation, Chart.js & Inter font setup, and CRUD modals.
+- `style.css` — Responsive navy-and-teal SaaS design system with light/dark theme variables.
+- `app.js` — Portfolio state management, 25 US demo accounts, health scoring, onboarding logic, Kanban drag-and-drop, SLA timers, AI draft templates, and CSV export.
+- `README.md` — Project overview, business problem solved, health scoring model, and run instructions.
+- `.gitignore` — Excludes OS, editor, log, and environment files.
