@@ -216,6 +216,7 @@
             </div>
             <div class="kpi-value" id="kpiTotalAccounts">0</div>
             <div class="kpi-sub" id="kpiTotalAccountsSub">0 active · 0 churned</div>
+            <div class="kpi-account-names hidden" id="kpiAccountNames"></div>
           </article>
 
           <article class="kpi-card">
@@ -323,6 +324,18 @@
             <button type="button" class="btn btn-secondary btn-sm" data-goto-tab="health">View All Health</button>
           </div>
           <div id="attentionQueueList" class="attention-list"></div>
+        </article>
+
+        <!-- Filtered / Matching Accounts Roster -->
+        <article class="card dashboard-accounts-card" id="dashboardAccountsCard">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="dashboardAccountsTitle">Matching Accounts</h2>
+              <p class="card-subtitle" id="dashboardAccountsSubtitle">Accounts matching your current search and portfolio filters</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto-tab="health">Open Scorecard</button>
+          </div>
+          <div id="dashboardAccountsList" class="dashboard-accounts-grid"></div>
         </article>
       </section>
 

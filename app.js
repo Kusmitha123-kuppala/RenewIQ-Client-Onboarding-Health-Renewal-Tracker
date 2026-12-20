@@ -865,6 +865,18 @@
     document.getElementById("kpiTotalAccounts").textContent = clients.length;
     document.getElementById("kpiTotalAccountsSub").textContent = `${active.length} active · ${churnedCount} churned`;
 
+    const namesEl = document.getElementById("kpiAccountNames");
+    const isFiltered = clients.length !== state.clients.length;
+    if ((isFiltered || clients.length <= 4) && clients.length > 0) {
+      const preview = clients.slice(0, 3).map((c) => c.company);
+      const suffix = clients.length > 3 ? ` +${clients.length - 3} more` : "";
+      namesEl.textContent = preview.join(" · ") + suffix;
+      namesEl.classList.remove("hidden");
+    } else {
+      namesEl.textContent = "";
+      namesEl.classList.add("hidden");
+    }
+
     document.getElementById("kpiMrr").textContent = formatCurrency(totalMrr);
     document.getElementById("kpiMrrSub").textContent = `Avg ${formatCurrency(active.length ? totalMrr / active.length : 0)} / active account`;
 
@@ -882,6 +894,54 @@
 
     renderDashboardCharts(clients, openIssues);
     renderAttentionQueue(active);
+    renderDashboardAccounts(clients);
+  }
+
+  function renderDashboardAccounts(clients) {
+    const titleEl = document.getElementById("dashboardAccountsTitle");
+    const subEl = document.getElementById("dashboardAccountsSubtitle");
+    const listEl = document.getElementById("dashboardAccountsList");
+
+    titleEl.textContent = `Matching Accounts (${clients.length})`;
+    subEl.textContent =
+      clients.length === state.clients.length
+        ? `Showing all ${clients.length} accounts in your portfolio`
+        : `Showing ${clients.length} of ${state.clients.length} accounts matching active filters`;
+
+    if (clients.length === 0) {
+      listEl.innerHTML = `<div class="empty-state"><h3>No accounts match</h3><p>Adjust or clear your filters to view client accounts.</p></div>`;
+      return;
+    }
+
+    listEl.innerHTML = clients
+      .map((c) => {
+        const badgeClass =
+          c.health.band === "green"
+            ? "badge-green"
+            : c.health.band === "amber"
+            ? "badge-amber"
+            : "badge-red";
+        return `
+          <div class="account-mini-card">
+            <div class="account-mini-top">
+              <div>
+                <div class="account-mini-name">${escapeHtml(c.company)}</div>
+                <div class="account-mini-meta">${escapeHtml(c.contact)} · ${escapeHtml(c.location)}</div>
+              </div>
+              <span class="badge ${badgeClass}">${c.health.score} · ${c.health.label}</span>
+            </div>
+            <div class="account-mini-meta">
+              <span class="badge badge-plan">${escapeHtml(c.plan)}</span>
+              · ${formatCurrency(c.mrr)}/mo · CSM: ${escapeHtml(c.owner)}
+            </div>
+            <div class="account-mini-footer">
+              <span>Renewal: ${formatShortDate(c.renewalDate)} (${c.stage})</span>
+              <button type="button" class="btn btn-text btn-sm" data-ai-client="${escapeHtml(c.id)}">Draft AI →</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
   }
 
   function renderAttentionQueue(activeClients) {
