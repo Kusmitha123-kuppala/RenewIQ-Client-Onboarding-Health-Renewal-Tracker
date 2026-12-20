@@ -10,8 +10,8 @@
   // Constants & Storage Keys
   // ------------------------------------------------------------------------
   const STORAGE_KEYS = {
-    CLIENTS: "renewiq_clients_v2",
-    ISSUES: "renewiq_issues_v2",
+    CLIENTS: "renewiq_clients_v3",
+    ISSUES: "renewiq_issues_v3",
     THEME: "renewiq_theme_v1"
   };
 
@@ -139,7 +139,7 @@
   }
 
   // ------------------------------------------------------------------------
-  // 10 Realistic Fictional US Client Accounts & Demo Support Issues
+  // 25 Realistic Fictional US Client Accounts & Demo Support Issues
   // ------------------------------------------------------------------------
   function buildDemoData() {
     const demoClients = [
@@ -215,6 +215,20 @@
       },
       {
         id: "cli-06",
+        company: "Prairieline AgTech",
+        location: "Des Moines, IA",
+        contact: "Caleb Whitaker",
+        email: "cwhitaker@prairielineag.com",
+        plan: "Growth",
+        mrr: 4200,
+        renewalDate: addDaysISO(74),
+        owner: "Liam O'Connor",
+        stage: "60 days",
+        lastLoginDaysAgo: 28,
+        onboardingSteps: createOnboardingSteps(3, -28)
+      },
+      {
+        id: "cli-07",
         company: "Summit Ridge Logistics",
         location: "Denver, CO",
         contact: "Rachel Vance",
@@ -228,7 +242,7 @@
         onboardingSteps: createOnboardingSteps(4, -14)
       },
       {
-        id: "cli-07",
+        id: "cli-08",
         company: "Peachtree Cloud Payroll",
         location: "Atlanta, GA",
         contact: "Simone Washington",
@@ -236,13 +250,13 @@
         plan: "Starter",
         mrr: 1850,
         renewalDate: addDaysISO(52),
-        owner: "Maya Lin",
+        owner: "Liam O'Connor",
         stage: "60 days",
         lastLoginDaysAgo: 5,
         onboardingSteps: createOnboardingSteps(6, -80)
       },
       {
-        id: "cli-08",
+        id: "cli-09",
         company: "Redwood BioLabs",
         location: "San Diego, CA",
         contact: "Dr. Kevin Morales",
@@ -256,7 +270,7 @@
         onboardingSteps: createOnboardingSteps(6, -110)
       },
       {
-        id: "cli-09",
+        id: "cli-10",
         company: "Great Lakes Manufacturing",
         location: "Detroit, MI",
         contact: "Arthur Kowalski",
@@ -270,7 +284,7 @@
         onboardingSteps: createOnboardingSteps(2, -30)
       },
       {
-        id: "cli-10",
+        id: "cli-11",
         company: "Sunbelt Solar Supply",
         location: "Phoenix, AZ",
         contact: "Natalie Estrada",
@@ -278,10 +292,206 @@
         plan: "Growth",
         mrr: 5800,
         renewalDate: addDaysISO(160),
-        owner: "Hannah Brooks",
+        owner: "Maya Lin",
         stage: "Renewed",
         lastLoginDaysAgo: 2,
         onboardingSteps: createOnboardingSteps(6, -210)
+      },
+      {
+        id: "cli-12",
+        company: "Chesapeake Marine Ops",
+        location: "Baltimore, MD",
+        contact: "Gregory Shaw",
+        email: "gshaw@chesapeakemarine.com",
+        plan: "Starter",
+        mrr: 1600,
+        renewalDate: addDaysISO(-6),
+        owner: "Liam O'Connor",
+        stage: "Churned",
+        lastLoginDaysAgo: 54,
+        onboardingSteps: createOnboardingSteps(3, -180)
+      },
+      {
+        id: "cli-13",
+        company: "Wasatch Security SaaS",
+        location: "Salt Lake City, UT",
+        contact: "Brianna Jensen",
+        email: "bjensen@wasatchsec.io",
+        plan: "Enterprise",
+        mrr: 12400,
+        renewalDate: addDaysISO(63),
+        owner: "Jordan Patel",
+        stage: "60 days",
+        lastLoginDaysAgo: 4,
+        onboardingSteps: createOnboardingSteps(6, -90)
+      },
+      {
+        id: "cli-14",
+        company: "Twin Cities MedTech",
+        location: "Minneapolis, MN",
+        contact: "Owen Lindqvist",
+        email: "olindqvist@twincitiesmed.com",
+        plan: "Growth",
+        mrr: 6750,
+        renewalDate: addDaysISO(36),
+        owner: "Hannah Brooks",
+        stage: "30 days",
+        lastLoginDaysAgo: 9,
+        onboardingSteps: createOnboardingSteps(5, -36)
+      },
+      {
+        id: "cli-15",
+        company: "Heartland InsureTech",
+        location: "Columbus, OH",
+        contact: "Patricia Mercer",
+        email: "pmercer@heartlandinsure.com",
+        plan: "Enterprise",
+        mrr: 13900,
+        renewalDate: addDaysISO(128),
+        owner: "Maya Lin",
+        stage: "90+ days",
+        lastLoginDaysAgo: 3,
+        onboardingSteps: createOnboardingSteps(6, -140)
+      },
+      {
+        id: "cli-16",
+        company: "Cumberland Fleet Co",
+        location: "Nashville, TN",
+        contact: "Derek Hollingsworth",
+        email: "dhollingsworth@cumberlandfleet.com",
+        plan: "Starter",
+        mrr: 2100,
+        renewalDate: addDaysISO(25),
+        owner: "Sofia Ramirez",
+        stage: "30 days",
+        lastLoginDaysAgo: 17,
+        onboardingSteps: createOnboardingSteps(4, -29)
+      },
+      {
+        id: "cli-17",
+        company: "Keystone Robotics",
+        location: "Pittsburgh, PA",
+        contact: "Hannah Park",
+        email: "hpark@keystonerobotics.ai",
+        plan: "Enterprise",
+        mrr: 19500,
+        renewalDate: addDaysISO(172),
+        owner: "Jordan Patel",
+        stage: "Renewed",
+        lastLoginDaysAgo: 1,
+        onboardingSteps: createOnboardingSteps(6, -240)
+      },
+      {
+        id: "cli-18",
+        company: "Bayou Maritime Logistics",
+        location: "New Orleans, LA",
+        contact: "Andre Thibodeaux",
+        email: "athibodeaux@bayoumaritime.com",
+        plan: "Growth",
+        mrr: 4600,
+        renewalDate: addDaysISO(98),
+        owner: "Liam O'Connor",
+        stage: "90+ days",
+        lastLoginDaysAgo: 6,
+        onboardingSteps: createOnboardingSteps(5, -20)
+      },
+      {
+        id: "cli-19",
+        company: "Piedmont Property Tech",
+        location: "Charlotte, NC",
+        contact: "Lauren Gallagher",
+        email: "lgallagher@piedmontprop.com",
+        plan: "Growth",
+        mrr: 5250,
+        renewalDate: addDaysISO(57),
+        owner: "Hannah Brooks",
+        stage: "60 days",
+        lastLoginDaysAgo: 2,
+        onboardingSteps: createOnboardingSteps(6, -75)
+      },
+      {
+        id: "cli-20",
+        company: "Willamette Craft Foods",
+        location: "Portland, OR",
+        contact: "Samir Kulkarni",
+        email: "skulkarni@willamettefoods.com",
+        plan: "Starter",
+        mrr: 1950,
+        renewalDate: addDaysISO(140),
+        owner: "Sofia Ramirez",
+        stage: "90+ days",
+        lastLoginDaysAgo: 12,
+        onboardingSteps: createOnboardingSteps(3, -15)
+      },
+      {
+        id: "cli-21",
+        company: "MileHigh Aerospace",
+        location: "Boulder, CO",
+        contact: "Col. Victor Reyes",
+        email: "vreyes@milehighaero.com",
+        plan: "Enterprise",
+        mrr: 22500,
+        renewalDate: addDaysISO(29),
+        owner: "Maya Lin",
+        stage: "Negotiation",
+        lastLoginDaysAgo: 2,
+        onboardingSteps: createOnboardingSteps(6, -160)
+      },
+      {
+        id: "cli-22",
+        company: "Alamo Digital Commerce",
+        location: "Austin, TX",
+        contact: "Tessa Nguyen",
+        email: "tnguyen@alamocommerce.io",
+        plan: "Growth",
+        mrr: 6400,
+        renewalDate: addDaysISO(155),
+        owner: "Jordan Patel",
+        stage: "Renewed",
+        lastLoginDaysAgo: 3,
+        onboardingSteps: createOnboardingSteps(6, -195)
+      },
+      {
+        id: "cli-23",
+        company: "Gateway Diagnostics",
+        location: "St. Louis, MO",
+        contact: "Dr. Miriam Gold",
+        email: "mgold@gatewaydiag.org",
+        plan: "Growth",
+        mrr: 5100,
+        renewalDate: addDaysISO(12),
+        owner: "Hannah Brooks",
+        stage: "30 days",
+        lastLoginDaysAgo: 32,
+        onboardingSteps: createOnboardingSteps(3, -42)
+      },
+      {
+        id: "cli-24",
+        company: "SilverState Hospitality",
+        location: "Las Vegas, NV",
+        contact: "Carlos Delgado",
+        email: "cdelgado@silverstatehosp.com",
+        plan: "Starter",
+        mrr: 2300,
+        renewalDate: addDaysISO(81),
+        owner: "Liam O'Connor",
+        stage: "90+ days",
+        lastLoginDaysAgo: 7,
+        onboardingSteps: createOnboardingSteps(6, -65)
+      },
+      {
+        id: "cli-25",
+        company: "Hudson Valley BioMed",
+        location: "Albany, NY",
+        contact: "Evelyn Cho",
+        email: "echo@hudsonbiomed.com",
+        plan: "Enterprise",
+        mrr: 14800,
+        renewalDate: addDaysISO(104),
+        owner: "Sofia Ramirez",
+        stage: "90+ days",
+        lastLoginDaysAgo: 1,
+        onboardingSteps: createOnboardingSteps(6, -100)
       }
     ];
 
@@ -298,8 +508,8 @@
       },
       {
         id: "TKT-1042",
-        clientId: "cli-09",
-        title: "ERP historical import timing out at 80% rows",
+        clientId: "cli-10",
+        title: "CSV historical ERP import timing out at 80% rows",
         priority: "P1",
         team: "Support",
         owner: "Sofia Ramirez",
@@ -308,6 +518,16 @@
       },
       {
         id: "TKT-1043",
+        clientId: "cli-23",
+        title: "SSO SAML certificate rotation blocked by legacy metadata URL",
+        priority: "P1",
+        team: "Support",
+        owner: "Hannah Brooks",
+        status: "Open",
+        createdAt: hoursAgoISO(2.1) // Within 4h SLA
+      },
+      {
+        id: "TKT-1044",
         clientId: "cli-05",
         title: "Annual true-up invoice seat count discrepancy",
         priority: "P2",
@@ -317,7 +537,27 @@
         createdAt: hoursAgoISO(29) // Overdue 24h SLA
       },
       {
-        id: "TKT-1044",
+        id: "TKT-1045",
+        clientId: "cli-06",
+        title: "Field team mobile offline sync failing on Android 14",
+        priority: "P2",
+        team: "Product",
+        owner: "Liam O'Connor",
+        status: "In Progress",
+        createdAt: hoursAgoISO(14) // Within 24h SLA
+      },
+      {
+        id: "TKT-1046",
+        clientId: "cli-16",
+        title: "Role permissions export missing regional dispatcher tags",
+        priority: "P2",
+        team: "Support",
+        owner: "Sofia Ramirez",
+        status: "Waiting on Client",
+        createdAt: hoursAgoISO(31) // Overdue 24h SLA
+      },
+      {
+        id: "TKT-1047",
         clientId: "cli-01",
         title: "Custom PO reference required on multi-year renewal quote",
         priority: "P3",
@@ -327,7 +567,17 @@
         createdAt: hoursAgoISO(18)
       },
       {
-        id: "TKT-1045",
+        id: "TKT-1048",
+        clientId: "cli-14",
+        title: "Add HIPAA BAA addendum countersignature copy to portal",
+        priority: "P3",
+        team: "Billing",
+        owner: "Hannah Brooks",
+        status: "Open",
+        createdAt: hoursAgoISO(40)
+      },
+      {
+        id: "TKT-1049",
         clientId: "cli-04",
         title: "API rate limit burst increase requested for Q1 telemetry sync",
         priority: "P3",
@@ -337,7 +587,7 @@
         createdAt: hoursAgoISO(78) // Overdue 72h SLA
       },
       {
-        id: "TKT-1046",
+        id: "TKT-1050",
         clientId: "cli-03",
         title: "Okta SCIM deprovisioning verified for store managers",
         priority: "P2",
@@ -1674,169 +1924,67 @@ Customer Success Manager · RenewIQ`;
   }
 
   // ------------------------------------------------------------------------
-  // PDF Export & Theme & Demo Reset
+  // CSV Export & Theme & Demo Reset
   // ------------------------------------------------------------------------
-  function exportPdf() {
+  function csvCell(val) {
+    const str = String(val ?? "");
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+
+  function exportCsv() {
     const clients = getFilteredClients();
     if (clients.length === 0) {
       showToast("No accounts available to export.", true);
       return;
     }
 
-    const active = clients.filter((c) => c.stage !== "Churned");
-    const totalMrr = active.reduce((sum, c) => sum + Number(c.mrr || 0), 0);
-    const avgHealth = Math.round(clients.reduce((sum, c) => sum + c.health.score, 0) / clients.length);
-    const todayStr = addDaysISO(0);
-
-    // Fallback to clean printable window if jsPDF CDN is unavailable offline
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-      const rowsHtml = clients
-        .map(
-          (c) => `
-            <tr>
-              <td>${escapeHtml(c.company)}</td>
-              <td>${escapeHtml(c.contact)}</td>
-              <td>${escapeHtml(c.plan)}</td>
-              <td>${formatCurrency(c.mrr)}</td>
-              <td>${formatShortDate(c.renewalDate)}</td>
-              <td>${escapeHtml(c.stage)}</td>
-              <td>${escapeHtml(c.owner)}</td>
-              <td>${c.health.score} (${escapeHtml(c.health.label)})</td>
-              <td>${c.onboarding.pct}%</td>
-            </tr>`
-        )
-        .join("");
-
-      const win = window.open("", "_blank");
-      if (!win) {
-        showToast("Allow pop-ups to print/save PDF.", true);
-        return;
-      }
-      win.document.write(`
-        <!doctype html>
-        <html><head><title>RenewIQ Portfolio Report</title>
-        <style>
-          body { font-family: Inter, Arial, sans-serif; padding: 24px; color: #0f172a; }
-          h1 { margin: 0 0 4px; font-size: 20px; color: #0b1b36; }
-          p { margin: 0 0 16px; color: #475569; font-size: 12px; }
-          table { width: 100%; border-collapse: collapse; font-size: 11px; }
-          th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
-          th { background: #0b1b36; color: #ffffff; }
-        </style></head><body>
-          <h1>RenewIQ — Client Health &amp; Renewal Report</h1>
-          <p>Generated ${todayStr} · ${clients.length} Accounts · Active MRR: ${formatCurrency(totalMrr)} · Avg Health: ${avgHealth}/100 · Demo data is fictional.</p>
-          <table><thead><tr><th>Company</th><th>Contact</th><th>Plan</th><th>MRR</th><th>Renewal</th><th>Stage</th><th>CSM</th><th>Health</th><th>Onboarding</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-        </body></html>`);
-      win.document.close();
-      win.focus();
-      win.print();
-      return;
-    }
-
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
-    const pageWidth = doc.internal.pageSize.getWidth();
-    const pageHeight = doc.internal.pageSize.getHeight();
-
-    // Executive Navy Header Banner
-    doc.setFillColor(11, 27, 54);
-    doc.rect(0, 0, pageWidth, 64, "F");
-    doc.setTextColor(255, 255, 255);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(16);
-    doc.text("RenewIQ — Client Onboarding, Health & Renewal Report", 28, 28);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9.5);
-    doc.setTextColor(203, 213, 225);
-    doc.text(
-      `Generated: ${todayStr}   |   Accounts: ${clients.length}   |   Active MRR: ${formatCurrency(totalMrr)}   |   Avg Health: ${avgHealth}/100`,
-      28,
-      47
-    );
-
-    const headers = [[
+    const headers = [
       "Company",
       "Location",
       "Contact",
+      "Email",
       "Plan",
-      "MRR",
-      "Renewal",
-      "Stage",
+      "MRR (USD)",
+      "Renewal Date",
+      "Renewal Stage",
       "CSM Owner",
-      "Health",
-      "Onboarding",
-      "Health Driver / Reason"
-    ]];
+      "Health Score",
+      "Health Status",
+      "Onboarding %",
+      "Open Tickets",
+      "Health Reason"
+    ];
 
-    const body = clients.map((c) => [
+    const rows = clients.map((c) => [
       c.company,
       c.location,
       c.contact,
+      c.email,
       c.plan,
-      formatCurrency(c.mrr),
-      formatShortDate(c.renewalDate),
+      c.mrr,
+      c.renewalDate,
       c.stage,
       c.owner,
-      `${c.health.score} (${c.health.label})`,
+      c.health.score,
+      c.health.label,
       `${c.onboarding.pct}%`,
+      c.health.openTicketCount,
       c.health.reason
     ]);
 
-    doc.autoTable({
-      head: headers,
-      body,
-      startY: 78,
-      margin: { left: 28, right: 28, bottom: 34 },
-      styles: {
-        font: "helvetica",
-        fontSize: 8,
-        cellPadding: 5,
-        textColor: [15, 23, 42],
-        lineColor: [226, 232, 240],
-        lineWidth: 0.5,
-        valign: "middle"
-      },
-      headStyles: {
-        fillColor: [13, 148, 136],
-        textColor: [255, 255, 255],
-        fontStyle: "bold",
-        fontSize: 8
-      },
-      alternateRowStyles: {
-        fillColor: [248, 250, 253]
-      },
-      columnStyles: {
-        0: { cellWidth: 96, fontStyle: "bold" },
-        4: { halign: "right", cellWidth: 48 },
-        8: { cellWidth: 66, fontStyle: "bold" },
-        9: { halign: "center", cellWidth: 50 },
-        10: { cellWidth: 140 }
-      },
-      didParseCell: (data) => {
-        if (data.section === "body" && data.column.index === 8) {
-          const val = String(data.cell.raw || "");
-          if (val.includes("Healthy")) {
-            data.cell.styles.textColor = [6, 95, 70];
-            data.cell.styles.fillColor = [209, 250, 229];
-          } else if (val.includes("Watch")) {
-            data.cell.styles.textColor = [146, 64, 14];
-            data.cell.styles.fillColor = [254, 243, 199];
-          } else {
-            data.cell.styles.textColor = [153, 27, 27];
-            data.cell.styles.fillColor = [254, 226, 226];
-          }
-        }
-      },
-      didDrawPage: (data) => {
-        doc.setFontSize(8);
-        doc.setTextColor(100, 116, 139);
-        doc.text("RenewIQ · Demo data is fictional.", 28, pageHeight - 16);
-        doc.text(`Page ${data.pageNumber}`, pageWidth - 60, pageHeight - 16);
-      }
-    });
+    const csvContent =
+      [headers.map(csvCell).join(","), ...rows.map((r) => r.map(csvCell).join(","))].join("\n");
 
-    doc.save(`renewiq-portfolio-${todayStr}.pdf`);
-    showToast(`Exported ${clients.length} accounts to PDF`);
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `renewiq-clients-${addDaysISO(0)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast(`Exported ${clients.length} accounts to CSV`);
   }
 
   function applyTheme(theme, rerender = true) {
@@ -1850,7 +1998,7 @@ Customer Success Manager · RenewIQ`;
   }
 
   function resetDemoData() {
-    if (!window.confirm("Reset all clients, onboarding progress, and tickets back to the 10 fictional US demo accounts?")) {
+    if (!window.confirm("Reset all clients, onboarding progress, and tickets back to the 25 fictional US demo accounts?")) {
       return;
     }
     const { demoClients, demoIssues } = buildDemoData();
@@ -1858,7 +2006,7 @@ Customer Success Manager · RenewIQ`;
     state.issues = demoIssues;
     saveState();
     renderAll();
-    showToast("Demo data restored (10 US accounts)");
+    showToast("Demo data restored (25 US accounts)");
   }
 
   // ------------------------------------------------------------------------
@@ -1950,7 +2098,7 @@ Customer Success Manager · RenewIQ`;
     // Topbar actions
     document.getElementById("addClientBtn")?.addEventListener("click", () => openClientModal());
     document.getElementById("addIssueBtn")?.addEventListener("click", () => openIssueModal());
-    document.getElementById("exportPdfBtn")?.addEventListener("click", exportPdf);
+    document.getElementById("exportCsvBtn")?.addEventListener("click", exportCsv);
     document.getElementById("resetDemoBtn")?.addEventListener("click", resetDemoData);
     document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") || "light";

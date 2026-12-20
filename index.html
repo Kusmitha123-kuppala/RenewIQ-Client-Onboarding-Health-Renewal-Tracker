@@ -11,14 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Chart.js & jsPDF (PDF Export) CDN -->
+  <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
 
   <!-- App Styles & Logic -->
-  <link rel="stylesheet" href="style.css?v=4" />
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5" />
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -63,16 +61,16 @@
               <span>Add Client</span>
             </button>
 
-            <button type="button" id="exportPdfBtn" class="btn btn-secondary" title="Export filtered portfolio report as PDF">
+            <button type="button" id="exportCsvBtn" class="btn btn-secondary" title="Export filtered clients to CSV">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
-              <span class="btn-label-desktop">Export PDF</span>
+              <span class="btn-label-desktop">Export CSV</span>
             </button>
 
-            <button type="button" id="resetDemoBtn" class="btn btn-ghost" title="Restore original 10 demo accounts">
+            <button type="button" id="resetDemoBtn" class="btn btn-ghost" title="Restore original 25 demo accounts">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="1 4 1 10 7 10" />
                 <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
@@ -187,7 +185,7 @@
           </select>
         </div>
         <div class="filter-meta">
-          <span id="filterResultCount" class="filter-count">Showing 10 of 10 accounts</span>
+          <span id="filterResultCount" class="filter-count">Showing 25 of 25 accounts</span>
           <button type="button" id="clearFiltersBtn" class="btn btn-text hidden">Clear filters</button>
         </div>
       </div>

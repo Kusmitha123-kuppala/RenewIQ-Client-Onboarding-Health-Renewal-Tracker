@@ -30,13 +30,13 @@ Customer Success teams supporting US-based B2B SaaS accounts often operate acros
 | **4. Renewal Forecasting (Kanban Pipeline)** | Visualizes every account across **6 renewal stages** (`90+ days`, `60 days`, `30 days`, `Negotiation`, `Renewed`, `Churned`) with drag-and-drop movement, quick stage selectors, and live per-stage MRR totals. |
 | **5. Cross-Functional Coordination (Issue & SLA Tracker)** | Logs client requests routed to **Support, Product, or Billing** with strict priority SLAs (**P1: 4h**, **P2: 24h**, **P3: 72h**), live countdown timers, and red row highlighting on SLA breaches. |
 | **6. AI-Assisted Workflows (AI Assistant)** | One-click **"Draft with AI"** synthesizes live account telemetry (health score, overdue milestones, open tickets, renewal date, MRR) into ready-to-copy **Follow-up Emails**, **Executive QBR Summaries**, and **Renewal Reminders** (*can be connected to Claude or Gemini API*). |
-| **7. Clean Data & Executive Reporting** | Includes global search, CSM Owner / Plan / Health filters, inline form validation, **one-click PDF report export** (executive portfolio table with color-coded health scores), Dark/Light mode, `localStorage` persistence, and **Reset Demo**. |
+| **7. Clean Data & Sheet Portability** | Includes global search, CSM Owner / Plan / Health filters, inline form validation, **one-click CSV export** (ready for Excel / Google Sheets), Dark/Light mode, `localStorage` persistence, and **Reset Demo**. |
 
 ---
 
 ## Preloaded US SaaS Portfolio
 
-RenewIQ ships with **10 realistic fictional US client accounts** across industries common to North American B2B platforms—including **healthcare, logistics, manufacturing, retail, energy, payroll, and fintech**—plus **6 sample cross-team support tickets** so you can test every workflow immediately.
+RenewIQ ships with **25 realistic fictional US client accounts** across industries common to North American B2B platforms—including **healthcare, logistics, manufacturing, insurance, retail, energy, and fintech**—plus **10 sample cross-team support tickets** so you can test every workflow immediately.
 
 > *Demo data is fictional.*
 
@@ -62,7 +62,7 @@ Instead of an opaque black box, RenewIQ calculates each account's `0–100` scor
 ## Project Architecture & Workflow
 
 ```text
-10 US Demo Accounts + CRUD ──▶ localStorage (renewiq_clients_v2 / renewiq_issues_v2)
+25 US Demo Accounts + CRUD ──▶ localStorage (renewiq_clients_v3 / renewiq_issues_v3)
                                      │
          ┌───────────────────────────┼───────────────────────────┐
          ▼                           ▼                           ▼
@@ -98,6 +98,6 @@ Zero dependencies or build steps required:
 
 - `index.html` — Single-page layout, accessible navigation, Chart.js & Inter font setup, and CRUD modals.
 - `style.css` — Responsive navy-and-teal SaaS design system with light/dark theme variables.
-- `app.js` — Portfolio state management, 10 US demo accounts, health scoring, onboarding logic, Kanban drag-and-drop, SLA timers, AI draft templates, and PDF export.
+- `app.js` — Portfolio state management, 25 US demo accounts, health scoring, onboarding logic, Kanban drag-and-drop, SLA timers, AI draft templates, and CSV export.
 - `README.md` — Project overview, business problem solved, health scoring model, and run instructions.
 - `.gitignore` — Excludes OS, editor, log, and environment files.
