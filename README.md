@@ -2,9 +2,7 @@
 
 > **Turning post-sales chaos into operational clarity.** A centralized Customer Success Operations workspace built for B2B SaaS teams managing US-based client portfolios—from initial onboarding through renewal.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0d9488?style=for-the-badge)](https://kusmitha123-kuppala.github.io/RenewIQ-Client-Onboarding-Health-Renewal-Tracker/)
-![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20Vanilla%20JS%20%7C%20Chart.js-0b1b36?style=for-the-badge)
-![Persistence](https://img.shields.io/badge/Storage-LocalStorage%20%2B%20CSV%20Export-1e3a6d?style=for-the-badge)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-0d9488?style=for-the-badge)](https://kusmitha123-kuppala.github.io/RenewIQ-Client-Onboarding-Health-Renewal-Tracker/)
 
 **Live App:** https://kusmitha123-kuppala.github.io/RenewIQ-Client-Onboarding-Health-Renewal-Tracker/
 
