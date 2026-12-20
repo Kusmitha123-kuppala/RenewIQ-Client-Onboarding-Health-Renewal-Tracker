@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RenewIQ — Client Onboarding, Health &amp; Renewal Tracker</title>
+  <meta name="description" content="B2B SaaS Customer Success platform for tracking US client onboarding, account health, renewal pipelines, support SLAs, and AI-assisted outreach." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+
+  <!-- App Styles & Logic -->
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">RenewIQ</span>
+            <span class="brand-subtitle">Client Onboarding, Health &amp; Renewal Tracker</span>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="globalSearch"
+              class="search-input"
+              placeholder="Search accounts, contacts, owners..."
+              aria-label="Search accounts, contacts, or owners"
+            />
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" id="addClientBtn" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Add Client</span>
+            </button>
+
+            <button type="button" id="exportCsvBtn" class="btn btn-secondary" title="Export filtered clients to CSV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span class="btn-label-desktop">Export CSV</span>
+            </button>
+
+            <button type="button" id="resetDemoBtn" class="btn btn-ghost" title="Restore original 25 demo accounts">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              <span class="btn-label-desktop">Reset Demo</span>
+            </button>
+
+            <button type="button" id="themeToggleBtn" class="btn btn-icon" aria-label="Toggle dark or light theme" title="Toggle theme">
+              <svg id="themeIconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+              <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Tab Navigation -->
+      <nav class="tab-nav" aria-label="Primary sections">
+        <div class="tab-nav-inner" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="dashboard" id="tab-dashboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="onboarding" id="tab-onboarding">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span>Onboarding Tracker</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="health" id="tab-health">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+            <span>Client Health</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pipeline" id="tab-pipeline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="5" height="16" rx="1" />
+              <rect x="10" y="4" width="5" height="11" rx="1" />
+              <rect x="17" y="4" width="5" height="14" rx="1" />
+            </svg>
+            <span>Renewal Pipeline</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="issues" id="tab-issues">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span>Issue Tracker</span>
+            <span class="tab-badge" id="openTicketsBadge">0</span>
+          </button>
+
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ai" id="tab-ai">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z" />
+              <circle cx="9" cy="14" r="1" />
+              <circle cx="15" cy="14" r="1" />
+            </svg>
+            <span>AI Assistant</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Global Portfolio Filter Bar (visible on data views) -->
+    <section class="filter-bar" id="globalFilterBar" aria-label="Portfolio filters">
+      <div class="filter-bar-inner">
+        <div class="filter-group">
+          <label for="filterOwner" class="filter-label">CSM Owner</label>
+          <select id="filterOwner" class="filter-select">
+            <option value="all">All Owners</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterPlan" class="filter-label">Plan</label>
+          <select id="filterPlan" class="filter-select">
+            <option value="all">All Plans</option>
+            <option value="Starter">Starter</option>
+            <option value="Growth">Growth</option>
+            <option value="Enterprise">Enterprise</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filterHealth" class="filter-label">Health Band</label>
+          <select id="filterHealth" class="filter-select">
+            <option value="all">All Health</option>
+            <option value="green">Healthy (75–100)</option>
+            <option value="amber">Watch (50–74)</option>
+            <option value="red">At Risk (0–49)</option>
+          </select>
+        </div>
+        <div class="filter-meta">
+          <span id="filterResultCount" class="filter-count">Showing 25 of 25 accounts</span>
+          <button type="button" id="clearFiltersBtn" class="btn btn-text hidden">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Views -->
+    <main class="main-content" id="mainContent">
+      <!-- 1. DASHBOARD VIEW -->
+      <section class="tab-panel active" id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Customer Success Executive Overview</h1>
+            <p class="page-subtitle">Real-time health, ARR exposure, onboarding velocity, and SLA status across your US portfolio.</p>
+          </div>
+          <div class="section-actions">
+            <span class="pill-info" id="arrSummaryPill">ARR: $0</span>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="kpi-grid" id="dashboardKpis">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Total Accounts</span>
+              <span class="kpi-icon kpi-icon-navy" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiTotalAccounts">0</div>
+            <div class="kpi-sub" id="kpiTotalAccountsSub">0 active · 0 churned</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Monthly Recurring Revenue</span>
+              <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiMrr">$0</div>
+            <div class="kpi-sub" id="kpiMrrSub">Avg $0 / account</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Renewals Due (30 / 60 / 90d)</span>
+              <span class="kpi-icon kpi-icon-blue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiRenewals">0 / 0 / 0</div>
+            <div class="kpi-sub" id="kpiRenewalsSub">$0 MRR due in 90d</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">At-Risk Accounts</span>
+              <span class="kpi-icon kpi-icon-red" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiAtRisk">0</div>
+            <div class="kpi-sub" id="kpiAtRiskSub">$0 MRR at risk</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Avg Onboarding Completion</span>
+              <span class="kpi-icon kpi-icon-teal" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiOnboarding">0%</div>
+            <div class="kpi-sub" id="kpiOnboardingSub">0 accounts with overdue steps</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Open Tickets</span>
+              <span class="kpi-icon kpi-icon-amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiOpenTickets">0</div>
+            <div class="kpi-sub" id="kpiOpenTicketsSub">0 SLA overdue</div>
+          </article>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Health Score Distribution</h2>
+                <p class="card-subtitle">Healthy (75+), Watch (50–74), At Risk (&lt;50)</p>
+              </div>
+            </div>
+            <div class="chart-wrap chart-wrap-doughnut">
+              <canvas id="chartHealthDist" aria-label="Health score distribution chart"></canvas>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Renewals by Month</h2>
+                <p class="card-subtitle">Upcoming account renewals &amp; MRR exposure</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartRenewalsMonth" aria-label="Renewals by month bar chart"></canvas>
+            </div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Open Tickets by Priority</h2>
+                <p class="card-subtitle">Active support, product &amp; billing escalations</p>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartTicketsPriority" aria-label="Tickets by priority bar chart"></canvas>
+            </div>
+          </article>
+        </div>
+
+        <!-- Priority Attention List -->
+        <article class="card attention-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Immediate Action Queue</h2>
+              <p class="card-subtitle">Accounts with critical health (&lt;50), overdue onboarding steps, or renewals within 30 days</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-goto-tab="health">View All Health</button>
+          </div>
+          <div id="attentionQueueList" class="attention-list"></div>
+        </article>
+      </section>
+
+      <!-- 2. ONBOARDING TRACKER VIEW -->
+      <section class="tab-panel" id="panel-onboarding" role="tabpanel" aria-labelledby="tab-onboarding">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Onboarding Tracker</h1>
+            <p class="page-subtitle">Track the 6 core onboarding milestones per client. Overdue incomplete steps are highlighted in red.</p>
+          </div>
+          <div class="section-actions">
+            <select id="onboardingFilterStatus" class="filter-select" aria-label="Filter onboarding status">
+              <option value="all">All Onboarding States</option>
+              <option value="overdue">Has Overdue Step</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed (100%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="onboardingGrid" class="onboarding-grid"></div>
+      </section>
+
+      <!-- 3. CLIENT HEALTH VIEW -->
+      <section class="tab-panel" id="panel-health" role="tabpanel" aria-labelledby="tab-health">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Client Health Scorecard</h1>
+            <p class="page-subtitle">Composite 0–100 score computed from login activity, open tickets, onboarding progress, and days to renewal.</p>
+          </div>
+          <div class="section-actions">
+            <span class="legend-chip legend-green">Healthy 75–100</span>
+            <span class="legend-chip legend-amber">Watch 50–74</span>
+            <span class="legend-chip legend-red">At Risk 0–49</span>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="healthTable">
+              <thead>
+                <tr>
+                  <th><button type="button" class="sort-btn" data-sort="company">Account <span class="sort-ind"></span></button></th>
+                  <th><button type="button" class="sort-btn" data-sort="owner">CSM Owner <span class="sort-ind"></span></button></th>
+                  <th><button type="button" class="sort-btn" data-sort="mrr">MRR <span class="sort-ind"></span></button></th>
+                  <th><button type="button" class="sort-btn" data-sort="healthScore">Health Score <span class="sort-ind"></span></button></th>
+                  <th><button type="button" class="sort-btn" data-sort="lastLoginDaysAgo">Last Login <span class="sort-ind"></span></button></th>
+                  <th><button type="button" class="sort-btn" data-sort="onboardingPct">Onboarding <span class="sort-ind"></span></button></th>
+                  <th><button type="button" class="sort-btn" data-sort="daysToRenewal">Renewal <span class="sort-ind"></span></button></th>
+                  <th>Health Driver / Reason</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="healthTableBody"></tbody>
+            </table>
+          </div>
+          <div id="healthEmptyState" class="empty-state hidden"></div>
+        </div>
+      </section>
+
+      <!-- 4. RENEWAL PIPELINE VIEW -->
+      <section class="tab-panel" id="panel-pipeline" role="tabpanel" aria-labelledby="tab-pipeline">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Renewal Pipeline</h1>
+            <p class="page-subtitle">Drag and drop accounts between stages—or use the quick stage selector on each card.</p>
+          </div>
+          <div class="section-actions">
+            <span class="pill-info" id="pipelineTotalMrr">Active Pipeline: $0 MRR</span>
+          </div>
+        </div>
+
+        <div class="kanban-board" id="kanbanBoard" aria-label="Renewal pipeline kanban board"></div>
+      </section>
+
+      <!-- 5. ISSUE TRACKER VIEW -->
+      <section class="tab-panel" id="panel-issues" role="tabpanel" aria-labelledby="tab-issues">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Client Issue &amp; SLA Tracker</h1>
+            <p class="page-subtitle">Log client escalations with P1–P3 SLAs (P1: 4h, P2: 24h, P3: 72h). Overdue SLAs highlight automatically.</p>
+          </div>
+          <div class="section-actions issue-filters">
+            <select id="issueFilterPriority" class="filter-select" aria-label="Filter issues by priority">
+              <option value="all">All Priorities</option>
+              <option value="P1">P1 — Critical (4h SLA)</option>
+              <option value="P2">P2 — High (24h SLA)</option>
+              <option value="P3">P3 — Normal (72h SLA)</option>
+            </select>
+            <select id="issueFilterTeam" class="filter-select" aria-label="Filter issues by internal team">
+              <option value="all">All Teams</option>
+              <option value="Support">Support</option>
+              <option value="Product">Product</option>
+              <option value="Billing">Billing</option>
+            </select>
+            <select id="issueFilterStatus" class="filter-select" aria-label="Filter issues by status">
+              <option value="all">All Statuses</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Waiting on Client">Waiting on Client</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+            <button type="button" id="addIssueBtn" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Log Issue</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="issuesTable">
+              <thead>
+                <tr>
+                  <th>Ticket &amp; Client</th>
+                  <th>Priority</th>
+                  <th>Internal Team</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th>SLA Timer</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="issuesTableBody"></tbody>
+            </table>
+          </div>
+          <div id="issuesEmptyState" class="empty-state hidden"></div>
+        </div>
+      </section>
+
+      <!-- 6. AI ASSISTANT VIEW -->
+      <section class="tab-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai">
+        <div class="section-header">
+          <div>
+            <h1 class="page-title">Customer Success AI Assistant</h1>
+            <p class="page-subtitle">Generate personalized follow-up emails, QBR summaries, or renewal reminders using live account telemetry.</p>
+          </div>
+          <div class="section-actions">
+            <span class="pill-ai-note">Can be connected to Claude or Gemini API.</span>
+          </div>
+        </div>
+
+        <div class="ai-layout">
+          <article class="card ai-controls-card">
+            <h2 class="card-title">Context &amp; Template Settings</h2>
+            <p class="card-subtitle">Select an account and communication type to synthesize a tailored draft.</p>
+
+            <form id="aiForm" class="stack-form">
+              <div class="form-field">
+                <label for="aiClientSelect" class="form-label">Target Client Account</label>
+                <select id="aiClientSelect" class="form-input"></select>
+              </div>
+
+              <div class="form-field">
+                <label for="aiTemplateType" class="form-label">Draft Type</label>
+                <select id="aiTemplateType" class="form-input">
+                  <option value="followup">Follow-up Email (Onboarding / Health Check)</option>
+                  <option value="qbr">Executive QBR Summary</option>
+                  <option value="renewal">Renewal Reminder &amp; Value Recap</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="aiToneSelect" class="form-label">Tone</label>
+                <select id="aiToneSelect" class="form-input">
+                  <option value="consultative">Consultative &amp; Proactive</option>
+                  <option value="executive">Concise Executive</option>
+                  <option value="urgent">Urgent Action / Risk Mitigation</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="aiCustomNotes" class="form-label">Optional Talking Points</label>
+                <textarea id="aiCustomNotes" class="form-input" rows="3" placeholder="e.g., Mention upcoming Q2 product roadmap beta or custom SSO rollout..."></textarea>
+              </div>
+
+              <div id="aiClientSnapshot" class="ai-snapshot"></div>
+
+              <button type="submit" id="draftWithAiBtn" class="btn btn-primary btn-full">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Draft with AI</span>
+              </button>
+            </form>
+            <p class="ai-integration-footnote">
+              Currently powered by deterministic smart CS templates (zero API key required). Can be connected to Claude or Gemini API.
+            </p>
+          </article>
+
+          <article class="card ai-output-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Generated Draft</h2>
+                <p class="card-subtitle" id="aiDraftMeta">Select a client and click "Draft with AI" to generate copy.</p>
+              </div>
+              <div class="section-actions">
+                <button type="button" id="copyAiDraftBtn" class="btn btn-secondary btn-sm" disabled>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Copy to Clipboard</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="aiSubjectOutput" class="form-label">Subject Line</label>
+              <input type="text" id="aiSubjectOutput" class="form-input" readonly placeholder="Subject will appear here..." />
+            </div>
+
+            <div class="form-field ai-body-field">
+              <label for="aiBodyOutput" class="form-label">Message / Summary Body</label>
+              <textarea id="aiBodyOutput" class="form-input ai-textarea" rows="16" placeholder="Click 'Draft with AI' to generate a ready-to-send email, QBR brief, or renewal reminder based on live account metrics..."></textarea>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <span>RenewIQ · B2B SaaS Customer Success Workspace</span>
+        <span>Demo data is fictional.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CLIENT ADD / EDIT MODAL -->
+  <div class="modal-backdrop hidden" id="clientModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="clientModalTitle">Add Client Account</h2>
+        <button type="button" class="btn btn-icon modal-close" data-close-modal="clientModalBackdrop" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="clientForm" class="modal-body" novalidate>
+        <input type="hidden" id="clientIdField" />
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="clientCompany" class="form-label">Company Name <span class="req">*</span></label>
+            <input type="text" id="clientCompany" class="form-input" placeholder="e.g., Summit Ridge Logistics" required />
+            <span class="field-error" id="errCompany"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientLocation" class="form-label">US City / State <span class="req">*</span></label>
+            <input type="text" id="clientLocation" class="form-input" placeholder="e.g., Austin, TX" required />
+            <span class="field-error" id="errLocation"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientContact" class="form-label">Primary Contact <span class="req">*</span></label>
+            <input type="text" id="clientContact" class="form-input" placeholder="e.g., Rachel Vance" required />
+            <span class="field-error" id="errContact"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientEmail" class="form-label">Contact Email <span class="req">*</span></label>
+            <input type="email" id="clientEmail" class="form-input" placeholder="e.g., rvance@summitridge.com" required />
+            <span class="field-error" id="errEmail"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientPlan" class="form-label">Subscription Plan <span class="req">*</span></label>
+            <select id="clientPlan" class="form-input" required>
+              <option value="Starter">Starter</option>
+              <option value="Growth" selected>Growth</option>
+              <option value="Enterprise">Enterprise</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="clientMrr" class="form-label">MRR (USD) <span class="req">*</span></label>
+            <input type="number" id="clientMrr" class="form-input" min="100" step="50" placeholder="e.g., 4500" required />
+            <span class="field-error" id="errMrr"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientRenewalDate" class="form-label">Renewal Date <span class="req">*</span></label>
+            <input type="date" id="clientRenewalDate" class="form-input" required />
+            <span class="field-error" id="errRenewalDate"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientOwner" class="form-label">CSM Owner <span class="req">*</span></label>
+            <input type="text" id="clientOwner" class="form-input" placeholder="e.g., Maya Lin" required />
+            <span class="field-error" id="errOwner"></span>
+          </div>
+          <div class="form-field">
+            <label for="clientStage" class="form-label">Renewal Stage</label>
+            <select id="clientStage" class="form-input">
+              <option value="90+ days">90+ days</option>
+              <option value="60 days">60 days</option>
+              <option value="30 days">30 days</option>
+              <option value="Negotiation">Negotiation</option>
+              <option value="Renewed">Renewed</option>
+              <option value="Churned">Churned</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="clientLastLogin" class="form-label">Days Since Last Login <span class="req">*</span></label>
+            <input type="number" id="clientLastLogin" class="form-input" min="0" max="365" value="2" required />
+            <span class="field-error" id="errLastLogin"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="clientModalBackdrop">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveClientBtn">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ISSUE ADD / EDIT MODAL -->
+  <div class="modal-backdrop hidden" id="issueModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="issueModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="issueModalTitle">Log Client Issue</h2>
+        <button type="button" class="btn btn-icon modal-close" data-close-modal="issueModalBackdrop" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="issueForm" class="modal-body" novalidate>
+        <input type="hidden" id="issueIdField" />
+        <div class="stack-form">
+          <div class="form-field">
+            <label for="issueClientId" class="form-label">Client Account <span class="req">*</span></label>
+            <select id="issueClientId" class="form-input" required></select>
+            <span class="field-error" id="errIssueClient"></span>
+          </div>
+          <div class="form-field">
+            <label for="issueTitle" class="form-label">Issue / Request Summary <span class="req">*</span></label>
+            <input type="text" id="issueTitle" class="form-input" placeholder="e.g., Okta SAML metadata sync failing for sandbox users" required />
+            <span class="field-error" id="errIssueTitle"></span>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="issuePriority" class="form-label">Priority &amp; SLA</label>
+              <select id="issuePriority" class="form-input">
+                <option value="P1">P1 — Critical (4h SLA)</option>
+                <option value="P2" selected>P2 — High (24h SLA)</option>
+                <option value="P3">P3 — Normal (72h SLA)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="issueTeam" class="form-label">Internal Team</label>
+              <select id="issueTeam" class="form-input">
+                <option value="Support">Support</option>
+                <option value="Product">Product</option>
+                <option value="Billing">Billing</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="issueOwner" class="form-label">Issue Owner <span class="req">*</span></label>
+              <input type="text" id="issueOwner" class="form-input" placeholder="e.g., Jordan Patel" required />
+              <span class="field-error" id="errIssueOwner"></span>
+            </div>
+            <div class="form-field">
+              <label for="issueStatus" class="form-label">Status</label>
+              <select id="issueStatus" class="form-input">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Waiting on Client">Waiting on Client</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="issueModalBackdrop">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveIssueBtn">Save Issue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
